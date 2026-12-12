@@ -49,5 +49,5 @@ button:
     name: "PC Force Off"
     on_press:
       - switch.turn_on: pwr_relay
-      - delay: 6s
+      - delay: 10s
       - switch.turn_off: pwr_relay

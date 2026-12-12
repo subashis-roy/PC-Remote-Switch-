@@ -35,7 +35,7 @@ web_server:
 i2c:
   sda: D2
   scl: D1
-  frequency: 100kHz
+  frequency: 50kHz
   scan: true
 
 globals:
@@ -101,5 +101,5 @@ button:
       - lambda: 'id(last_action) = "Force off";'
       - component.update: lcd_disp
       - switch.turn_on: pwr_relay
-      - delay: 6s
+      - delay: 10s
       - switch.turn_off: pwr_relay
