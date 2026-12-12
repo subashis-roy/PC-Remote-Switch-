@@ -1,0 +1,24 @@
+# Secrets (never commit real credentials)
+secrets.yaml
+secrets.yml
+secrets.yam
+esphome/secrets.yaml
+**/secrets.yaml
+**/secrets.yml
+
+# Local Python virtual environment
+.venv/
+venv/
+__pycache__/
+
+# ESPHome / PlatformIO build caches and binaries
+.esphome/
+esphome/.esphome/
+.pioenvs/
+.piolibdeps/
+*.bin
+*.elf
+
+# OS clutter
+.DS_Store
+Thumbs.db

@@ -1,0 +1,53 @@
+esphome:
+  name: pc-power
+  friendly_name: PC Power
+
+esp8266:
+  board: nodemcuv2
+  early_pin_init: false
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+web_server:
+  port: 80
+  auth:
+    username: !secret web_username
+    password: !secret web_password
+
+switch:
+  - platform: gpio
+    id: pwr_relay
+    internal: true
+    restore_mode: ALWAYS_OFF
+    pin:
+      number: D5
+      # D5 (GPIO14) leaves D1 (SCL) and D2 (SDA) free for the Phase 2 I2C LCD.
+      # Flip to true if your relay module is active-low (clicks on at boot or stays on when off).
+      inverted: false
+
+button:
+  - platform: template
+    name: "PC Power"
+    on_press:
+      - switch.turn_on: pwr_relay
+      - delay: 500ms
+      - switch.turn_off: pwr_relay
+
+  - platform: template
+    name: "PC Force Off"
+    on_press:
+      - switch.turn_on: pwr_relay
+      - delay: 6s
+      - switch.turn_off: pwr_relay

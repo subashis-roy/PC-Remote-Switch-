@@ -1,0 +1,105 @@
+# PHASE 2 CONFIG — Enable only AFTER Phase 1 (esphome/pc-power.yaml) passes the bench test.
+# Adds: 20x4 I2C LCD (D2=SDA, D1=SCL) showing PC online status (from Docker VM),
+# ESP IP address, Wi-Fi signal, and last button action.
+#
+# To activate: replace esphome/pc-power.yaml with this file and push an OTA update.
+
+esphome:
+  name: pc-power
+  friendly_name: PC Power
+
+esp8266:
+  board: nodemcuv2
+  early_pin_init: false
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+web_server:
+  port: 80
+  auth:
+    username: !secret web_username
+    password: !secret web_password
+
+i2c:
+  sda: D2
+  scl: D1
+  frequency: 100kHz
+  scan: true
+
+globals:
+  - id: last_action
+    type: std::string
+    initial_value: '"none"'
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      id: ip_addr
+
+sensor:
+  - platform: wifi_signal
+    id: wifi_sig
+    update_interval: 10s
+
+display:
+  - platform: lcd_pcf8574
+    id: lcd_disp
+    dimensions: 20x4
+    address: 0x27
+    update_interval: 5s
+    lambda: |-
+      it.printf(0, 0, "PC: %-16s", id(pc_online).state ? "ONLINE" : "OFFLINE");
+      it.printf(0, 1, "IP: %-16s", id(ip_addr).state.empty() ? "connecting..." : id(ip_addr).state.c_str());
+      if (isnan(id(wifi_sig).state)) {
+        it.print(0, 2, "WiFi: -- dBm        ");
+      } else {
+        it.printf(0, 2, "WiFi: %.0f dBm       ", id(wifi_sig).state);
+      }
+      it.printf(0, 3, "Last: %-14s", id(last_action).c_str());
+
+switch:
+  - platform: gpio
+    id: pwr_relay
+    internal: true
+    restore_mode: ALWAYS_OFF
+    pin:
+      number: D5
+      # Match the inverted setting confirmed during Phase 1 bench testing.
+      inverted: false
+
+  # Updated by scripts/check-pc-online.sh on the Docker VM (Option 1: network reachability).
+  - platform: template
+    name: "PC Online"
+    id: pc_online
+    optimistic: true
+
+button:
+  - platform: template
+    name: "PC Power"
+    on_press:
+      - lambda: 'id(last_action) = "Power press";'
+      - component.update: lcd_disp
+      - switch.turn_on: pwr_relay
+      - delay: 500ms
+      - switch.turn_off: pwr_relay
+
+  - platform: template
+    name: "PC Force Off"
+    on_press:
+      - lambda: 'id(last_action) = "Force off";'
+      - component.update: lcd_disp
+      - switch.turn_on: pwr_relay
+      - delay: 6s
+      - switch.turn_off: pwr_relay

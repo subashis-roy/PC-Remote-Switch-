@@ -1,0 +1,9 @@
+services:
+  esphome:
+    container_name: esphome
+    image: ghcr.io/esphome/esphome
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./esphome:/config
+    # Dashboard listens on port 6052 when using network_mode: host

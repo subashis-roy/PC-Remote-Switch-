@@ -1,0 +1,341 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 1080" width="1360" height="1080" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1360" height="1080" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <text x="28" y="38" font-size="22" font-weight="700" fill="#0f172a">Remote PC Power Switch — Wiring Diagram (Phase 1 + Phase 2 LCD)</text>
+  <text x="28" y="60" font-size="13" fill="#475569">NodeMCU ESP8266 (nodemcuv2) + 5V Relay (JQC-3FF-S-Z on D5) to PWR_SW + Optional Phase 2 20x4 I2C LCD (D1/D2)</text>
+
+  <!-- Main Diagram Container -->
+  <rect x="20" y="76" width="1320" height="712" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Zone Shading: Low Voltage Side -->
+  <rect x="34" y="108" width="796" height="606" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="48" y="130" font-size="12" font-weight="700" fill="#1d4ed8" letter-spacing="0.5">LOW-VOLTAGE CONTROL SIDE (5V USB / NODEMCU / RELAY COIL / PHASE 2 LCD)</text>
+
+  <!-- Zone Shading: Isolated Dry Contact Side -->
+  <rect x="850" y="108" width="476" height="606" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="866" y="130" font-size="12" font-weight="700" fill="#15803d" letter-spacing="0.5">ISOLATED DRY-CONTACT SIDE (MOTHERBOARD PWR_SW)</text>
+
+  <!-- Block 1: USB Power Source -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="200" width="172" height="175" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+    <rect x="48" y="200" width="172" height="36" rx="8" fill="#334155"/>
+    <rect x="48" y="224" width="172" height="12" fill="#334155"/>
+    <text x="134" y="223" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">USB Power Source</text>
+    <text x="134" y="260" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">5V Standby Power</text>
+    <text x="134" y="278" font-size="11" fill="#475569" text-anchor="middle">Must stay powered when</text>
+    <text x="134" y="293" font-size="11" fill="#475569" text-anchor="middle">the PC is shut down</text>
+    <rect x="62" y="310" width="144" height="52" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+    <text x="134" y="326" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">UNCONFIRMED SOURCE</text>
+    <text x="134" y="340" font-size="9.5" fill="#92400e" text-anchor="middle">MB USB shares PC ground;</text>
+    <text x="134" y="353" font-size="9.5" fill="#92400e" text-anchor="middle">wall charger is isolated</text>
+    <circle cx="220" cy="285" r="5" fill="#475569"/>
+  </g>
+
+  <!-- Block 2: NodeMCU ESP8266 -->
+  <g filter="url(#shadow)">
+    <rect x="330" y="165" width="210" height="295" rx="8" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+    <rect x="330" y="165" width="210" height="42" rx="8" fill="#1e40af"/>
+    <rect x="330" y="195" width="210" height="12" fill="#1e40af"/>
+    <text x="435" y="186" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">NodeMCU ESP8266</text>
+    <text x="435" y="201" font-size="10" fill="#dbeafe" text-anchor="middle">ESP-12E/F (board: nodemcuv2)</text>
+
+    <!-- Left Micro-USB port -->
+    <rect x="322" y="271" width="16" height="28" rx="3" fill="#64748b" stroke="#334155" stroke-width="1.5"/>
+    <text x="346" y="289" font-size="11" font-weight="600" fill="#334155">Micro-USB</text>
+
+    <!-- Right board-labelled pins (Phase 1 relay) -->
+    <rect x="486" y="223" width="46" height="22" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+    <text x="509" y="238" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">VIN</text>
+    <circle cx="540" cy="234" r="5" fill="#dc2626"/>
+
+    <rect x="486" y="279" width="46" height="22" rx="3" fill="#e2e8f0" stroke="#1e293b" stroke-width="1"/>
+    <text x="509" y="294" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">GND</text>
+    <circle cx="540" cy="290" r="5" fill="#1e293b"/>
+
+    <rect x="486" y="335" width="46" height="22" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+    <text x="509" y="350" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">D5</text>
+    <text x="478" y="350" font-size="10" fill="#475569" text-anchor="end">(GPIO14)</text>
+    <circle cx="540" cy="346" r="5" fill="#2563eb"/>
+
+    <!-- Bottom board-labelled pins (Phase 2 I2C LCD) -->
+    <rect x="352" y="424" width="42" height="22" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+    <text x="373" y="439" font-size="10.5" font-weight="700" fill="#115e59" text-anchor="middle">D2</text>
+    <circle cx="373" cy="460" r="5" fill="#0d9488"/>
+
+    <rect x="412" y="424" width="42" height="22" rx="3" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1"/>
+    <text x="433" y="439" font-size="10.5" font-weight="700" fill="#5b21b6" text-anchor="middle">D1</text>
+    <circle cx="433" cy="460" r="5" fill="#7c3aed"/>
+
+    <text x="498" y="433" font-size="9.5" fill="#475569" text-anchor="middle">Phase 2 I2C</text>
+    <text x="498" y="445" font-size="9" fill="#64748b" text-anchor="middle">D2=SDA D1=SCL</text>
+
+    <!-- Strapping pin note -->
+    <rect x="342" y="374" width="186" height="36" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+    <text x="435" y="389" font-size="10" font-weight="700" fill="#991b1b" text-anchor="middle">Do NOT use D3, D4, D8</text>
+    <text x="435" y="402" font-size="9.5" fill="#991b1b" text-anchor="middle">(boot strapping pins; D6 free)</text>
+  </g>
+
+  <!-- Block 3: 5V Relay Module (straddles isolation barrier at x=840) -->
+  <g filter="url(#shadow)">
+    <rect x="720" y="165" width="240" height="255" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+    <rect x="720" y="165" width="240" height="42" rx="8" fill="#0f766e"/>
+    <rect x="720" y="195" width="240" height="12" fill="#0f766e"/>
+    <text x="840" y="186" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">5V Relay Module</text>
+    <text x="840" y="201" font-size="10" fill="#ccfbf1" text-anchor="middle">JQC-3FF-S-Z (10A 250VAC, Dry Contact)</text>
+
+    <!-- Left 3-pin header (VCC, GND, IN) -->
+    <circle cx="720" cy="234" r="5" fill="#dc2626"/>
+    <rect x="728" y="223" width="44" height="22" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+    <text x="750" y="238" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">VCC</text>
+
+    <circle cx="720" cy="290" r="5" fill="#1e293b"/>
+    <rect x="728" y="279" width="44" height="22" rx="3" fill="#e2e8f0" stroke="#1e293b" stroke-width="1"/>
+    <text x="750" y="294" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">GND</text>
+
+    <circle cx="720" cy="346" r="5" fill="#2563eb"/>
+    <rect x="728" y="335" width="44" height="22" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+    <text x="750" y="350" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">IN</text>
+
+    <!-- Internal Coil / Contact labels -->
+    <rect x="782" y="258" width="44" height="64" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+    <text x="804" y="287" font-size="10" font-weight="700" fill="#1e40af" text-anchor="middle">5V</text>
+    <text x="804" y="301" font-size="10" font-weight="700" fill="#1e40af" text-anchor="middle">COIL</text>
+
+    <rect x="854" y="258" width="44" height="64" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+    <text x="876" y="287" font-size="10" font-weight="700" fill="#15803d" text-anchor="middle">DRY</text>
+    <text x="876" y="301" font-size="10" font-weight="700" fill="#15803d" text-anchor="middle">SW</text>
+
+    <!-- Right screw terminals (COM, NO, NC) -->
+    <rect x="908" y="223" width="44" height="22" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+    <text x="930" y="238" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">COM</text>
+    <circle cx="960" cy="234" r="5" fill="#16a34a"/>
+
+    <rect x="908" y="279" width="44" height="22" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+    <text x="930" y="294" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">NO</text>
+    <circle cx="960" cy="290" r="5" fill="#d97706"/>
+
+    <rect x="908" y="335" width="44" height="22" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="930" y="350" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">NC</text>
+    <circle cx="960" cy="346" r="5" fill="#94a3b8"/>
+
+    <!-- NC Unused Marker -->
+    <line x1="965" y1="346" x2="995" y2="346" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3"/>
+    <line x1="991" y1="339" x2="1003" y2="353" stroke="#dc2626" stroke-width="2"/>
+    <line x1="1003" y1="339" x2="991" y2="353" stroke="#dc2626" stroke-width="2"/>
+    <text x="1010" y="343" font-size="10" font-weight="700" fill="#64748b">NC UNUSED</text>
+    <text x="1010" y="356" font-size="10" fill="#64748b">(do not connect)</text>
+
+    <text x="840" y="390" font-size="9.5" font-weight="600" fill="#92400e" text-anchor="middle">Verify COM / NO / NC with</text>
+    <text x="840" y="403" font-size="9.5" fill="#92400e" text-anchor="middle">multimeter before wiring PC</text>
+  </g>
+
+  <!-- Isolation Barrier Line (stops cleanly above and below relay title bar) -->
+  <line x1="840" y1="106" x2="840" y2="165" stroke="#9333ea" stroke-width="3" stroke-dasharray="8,6"/>
+  <line x1="840" y1="208" x2="840" y2="375" stroke="#9333ea" stroke-width="3" stroke-dasharray="6,5"/>
+  <line x1="840" y1="420" x2="840" y2="665" stroke="#9333ea" stroke-width="3" stroke-dasharray="8,6"/>
+  <rect x="748" y="84" width="184" height="22" rx="11" fill="#9333ea"/>
+  <text x="840" y="99" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">ISOLATION BARRIER</text>
+
+  <!-- Accurate isolation explanation pill -->
+  <rect x="650" y="666" width="380" height="36" rx="8" fill="#f3e8ff" stroke="#9333ea" stroke-width="1"/>
+  <text x="840" y="681" font-size="10" font-weight="700" fill="#6b21a8" text-anchor="middle">Galvanic Isolation Between Relay Coil and Dry Contacts</text>
+  <text x="840" y="695" font-size="9.5" fill="#6b21a8" text-anchor="middle">No shared PC ground ONLY with a separate USB charger (MB USB shares PC GND)</text>
+
+  <!-- Block 4: Motherboard Front Panel Header -->
+  <g filter="url(#shadow)">
+    <rect x="1130" y="165" width="182" height="255" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+    <rect x="1130" y="165" width="182" height="42" rx="8" fill="#15803d"/>
+    <rect x="1130" y="195" width="182" height="12" fill="#15803d"/>
+    <text x="1221" y="186" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Motherboard</text>
+    <text x="1221" y="201" font-size="10" fill="#dcfce7" text-anchor="middle">Front Panel PWR_SW Header</text>
+
+    <circle cx="1130" cy="234" r="5" fill="#16a34a"/>
+    <rect x="1138" y="223" width="82" height="22" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+    <text x="1179" y="238" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">PWR_SW 1</text>
+
+    <circle cx="1130" cy="290" r="5" fill="#d97706"/>
+    <rect x="1138" y="279" width="82" height="22" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+    <text x="1179" y="294" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">PWR_SW 2</text>
+
+    <text x="1221" y="330" font-size="10" fill="#334155" text-anchor="middle">Polarity does not matter</text>
+    <text x="1221" y="344" font-size="10" fill="#334155" text-anchor="middle">(plain momentary switch)</text>
+
+    <rect x="1142" y="360" width="158" height="48" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="1221" y="376" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PINOUT UNCONFIRMED</text>
+    <text x="1221" y="390" font-size="9.5" fill="#92400e" text-anchor="middle">Verify PWR_SW pins in</text>
+    <text x="1221" y="402" font-size="9.5" fill="#92400e" text-anchor="middle">motherboard manual</text>
+  </g>
+
+  <!-- PHASE 2 BLOCK: 20x4 I2C LCD (inside Low-Voltage side, dashed border) -->
+  <g filter="url(#shadow)">
+    <rect x="255" y="535" width="380" height="122" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="2" stroke-dasharray="6,4"/>
+    <rect x="255" y="535" width="380" height="32" rx="8" fill="#0d9488"/>
+    <rect x="255" y="555" width="380" height="12" fill="#0d9488"/>
+    <text x="445" y="556" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Phase 2: 20x4 I2C LCD (Connect ONLY After Bench Test Passes)</text>
+
+    <!-- Top pins on LCD -->
+    <circle cx="305" cy="535" r="4.5" fill="#dc2626"/>
+    <text x="305" y="582" font-size="10.5" font-weight="700" fill="#991b1b" text-anchor="middle">VCC</text>
+
+    <circle cx="373" cy="535" r="4.5" fill="#0d9488"/>
+    <text x="373" y="582" font-size="10.5" font-weight="700" fill="#115e59" text-anchor="middle">SDA</text>
+
+    <circle cx="433" cy="535" r="4.5" fill="#7c3aed"/>
+    <text x="433" y="582" font-size="10.5" font-weight="700" fill="#5b21b6" text-anchor="middle">SCL</text>
+
+    <circle cx="585" cy="535" r="4.5" fill="#1e293b"/>
+    <text x="585" y="582" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">GND</text>
+
+    <text x="445" y="604" font-size="10" fill="#334155" text-anchor="middle">Address: 0x27 or 0x3F (UNCONFIRMED — check ESPHome i2c scan logs)</text>
+    <text x="445" y="620" font-size="9.5" fill="#92400e" text-anchor="middle">Caveat: Backpack pulls SDA/SCL to 5V (out of spec for 3.3V ESP8266; works in practice,</text>
+    <text x="445" y="633" font-size="9.5" fill="#92400e" text-anchor="middle">or use a level shifter / remove backpack pull-ups). Adjust blue pot if screen is blank.</text>
+  </g>
+
+  <!-- PHASE 1 WIRES (DISTINCT COLOURS + LABELS ON BOTH ENDS) -->
+
+  <!-- Wire 1: USB 5V to NodeMCU Micro-USB (Slate #475569) -->
+  <line x1="225" y1="285" x2="322" y2="285" stroke="#475569" stroke-width="4"/>
+  <rect x="228" y="264" width="42" height="16" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.8"/>
+  <text x="249" y="275" font-size="9" font-weight="700" fill="#334155" text-anchor="middle">USB 5V</text>
+  <rect x="274" y="291" width="44" height="16" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="0.8"/>
+  <text x="296" y="302" font-size="9" font-weight="700" fill="#334155" text-anchor="middle">M-USB</text>
+  <text x="273" y="256" font-size="9.5" font-weight="600" fill="#475569" text-anchor="middle">USB 5V → Micro-USB</text>
+
+  <!-- Wire 2: NodeMCU VIN to Relay VCC (Red #dc2626) -->
+  <line x1="545" y1="234" x2="715" y2="234" stroke="#dc2626" stroke-width="3.5"/>
+  <rect x="550" y="212" width="68" height="17" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="0.9"/>
+  <text x="584" y="224" font-size="9.5" font-weight="700" fill="#991b1b" text-anchor="middle">VIN → VCC</text>
+  <rect x="642" y="212" width="68" height="17" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="0.9"/>
+  <text x="676" y="224" font-size="9.5" font-weight="700" fill="#991b1b" text-anchor="middle">VIN → VCC</text>
+  <text x="630" y="249" font-size="9.5" fill="#991b1b" text-anchor="middle">5V from USB (Red)</text>
+
+  <!-- Wire 3: NodeMCU GND to Relay GND (Black #1e293b) -->
+  <line x1="545" y1="290" x2="715" y2="290" stroke="#1e293b" stroke-width="3.5"/>
+  <rect x="550" y="268" width="68" height="17" rx="3" fill="#f1f5f9" stroke="#1e293b" stroke-width="0.9"/>
+  <text x="584" y="280" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">GND → GND</text>
+  <rect x="642" y="268" width="68" height="17" rx="3" fill="#f1f5f9" stroke="#1e293b" stroke-width="0.9"/>
+  <text x="676" y="280" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">GND → GND</text>
+  <text x="630" y="305" font-size="9.5" fill="#334155" text-anchor="middle">Ground (Black)</text>
+
+  <!-- Wire 4: NodeMCU D5 to Relay IN (Blue #2563eb) -->
+  <line x1="545" y1="346" x2="715" y2="346" stroke="#2563eb" stroke-width="3.5"/>
+  <rect x="550" y="324" width="68" height="17" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="0.9"/>
+  <text x="584" y="336" font-size="9.5" font-weight="700" fill="#1e40af" text-anchor="middle">D5 → IN</text>
+  <rect x="642" y="324" width="68" height="17" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="0.9"/>
+  <text x="676" y="336" font-size="9.5" font-weight="700" fill="#1e40af" text-anchor="middle">D5 → IN</text>
+  <text x="630" y="361" font-size="9.5" fill="#1e40af" text-anchor="middle">GPIO14 Control (Blue)</text>
+
+  <!-- Wire 5: Relay COM to Motherboard PWR_SW 1 (Green #16a34a) -->
+  <line x1="965" y1="234" x2="1125" y2="234" stroke="#16a34a" stroke-width="3.5"/>
+  <rect x="968" y="212" width="76" height="17" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="0.9"/>
+  <text x="1006" y="224" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">COM → SW 1</text>
+  <rect x="1048" y="212" width="76" height="17" rx="3" fill="#f0fdf4" stroke="#16a34a" stroke-width="0.9"/>
+  <text x="1086" y="224" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">COM → SW 1</text>
+  <text x="1045" y="249" font-size="9.5" fill="#166534" text-anchor="middle">Dry Contact (Green)</text>
+
+  <!-- Wire 6: Relay NO to Motherboard PWR_SW 2 (Amber #d97706) -->
+  <line x1="965" y1="290" x2="1125" y2="290" stroke="#d97706" stroke-width="3.5"/>
+  <rect x="968" y="268" width="76" height="17" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="0.9"/>
+  <text x="1006" y="280" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">NO → SW 2</text>
+  <rect x="1048" y="268" width="76" height="17" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="0.9"/>
+  <text x="1086" y="280" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">NO → SW 2</text>
+  <text x="1045" y="305" font-size="9.5" fill="#92400e" text-anchor="middle">Dry Contact (Amber)</text>
+
+  <!-- PHASE 2 WIRES (Dashed to distinguish Phase 2 from Phase 1) -->
+  <!-- VIN tap -> LCD VCC (Red dashed) -->
+  <circle cx="568" cy="234" r="3.5" fill="#dc2626"/>
+  <polyline points="568,234 568,492 305,492 305,530" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,3"/>
+  <rect x="262" y="497" width="66" height="16" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="0.8"/>
+  <text x="295" y="508" font-size="8.5" font-weight="700" fill="#991b1b" text-anchor="middle">VIN → VCC</text>
+
+  <!-- GND tap -> LCD GND (Black dashed) -->
+  <circle cx="585" cy="290" r="3.5" fill="#1e293b"/>
+  <line x1="585" y1="290" x2="585" y2="530" stroke="#1e293b" stroke-width="2.5" stroke-dasharray="5,3"/>
+  <rect x="592" y="497" width="66" height="16" rx="3" fill="#f1f5f9" stroke="#1e293b" stroke-width="0.8"/>
+  <text x="625" y="508" font-size="8.5" font-weight="700" fill="#0f172a" text-anchor="middle">GND → GND</text>
+
+  <!-- NodeMCU D2 -> LCD SDA (Teal dashed) -->
+  <line x1="373" y1="465" x2="373" y2="530" stroke="#0d9488" stroke-width="3" stroke-dasharray="5,3"/>
+  <rect x="336" y="472" width="58" height="16" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="0.8"/>
+  <text x="365" y="483" font-size="8.5" font-weight="700" fill="#115e59" text-anchor="middle">D2 → SDA</text>
+
+  <!-- NodeMCU D1 -> LCD SCL (Purple dashed) -->
+  <line x1="433" y1="465" x2="433" y2="530" stroke="#7c3aed" stroke-width="3" stroke-dasharray="5,3"/>
+  <rect x="440" y="472" width="58" height="16" rx="3" fill="#f3e8ff" stroke="#7c3aed" stroke-width="0.8"/>
+  <text x="469" y="483" font-size="8.5" font-weight="700" fill="#5b21b6" text-anchor="middle">D1 → SCL</text>
+
+  <!-- UNCONFIRMED Motherboard Note Banner -->
+  <rect x="34" y="726" width="1292" height="46" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="50" y="746" font-size="12" font-weight="700" fill="#92400e">NOTE (UNCONFIRMED):</text>
+  <text x="196" y="746" font-size="12" fill="#78350f">Exact PWR_SW pin positions on the motherboard front panel header are UNCONFIRMED until the motherboard model is provided.</text>
+  <text x="50" y="763" font-size="11.5" fill="#78350f">Confirm the two PWR_SW pins from your motherboard manual AND confirm COM/NO with a multimeter before connecting. Never connect NC.</text>
+
+  <!-- Second Panel: Bench Test & Terminal ID Setup -->
+  <rect x="20" y="806" width="1320" height="254" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="38" y="834" font-size="15" font-weight="700" fill="#0f172a">Bench Test &amp; Terminal Identification (Run Before Connecting to the PC)</text>
+  <rect x="575" y="817" width="225" height="24" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="687" y="833" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">DO NOT CONNECT MOTHERBOARD</text>
+
+  <!-- Bench Test: Relay Contacts Box -->
+  <rect x="42" y="858" width="205" height="182" rx="8" fill="#f8fafc" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="144" y="881" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">Relay Screw Terminals</text>
+  <text x="144" y="897" font-size="10" fill="#475569" text-anchor="middle">(Low-voltage side on D5)</text>
+
+  <rect x="188" y="914" width="48" height="22" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="212" y="929" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">COM</text>
+  <circle cx="247" cy="925" r="5" fill="#16a34a"/>
+
+  <rect x="188" y="954" width="48" height="22" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="212" y="969" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">NO</text>
+  <circle cx="247" cy="965" r="5" fill="#d97706"/>
+
+  <rect x="188" y="992" width="48" height="20" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="212" y="1006" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle">NC</text>
+  <text x="115" y="1006" font-size="10" fill="#64748b" text-anchor="middle">NC stays unused</text>
+
+  <!-- Bench Test Leads -->
+  <line x1="252" y1="925" x2="395" y2="925" stroke="#16a34a" stroke-width="3"/>
+  <text x="323" y="918" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">COM → Probe 1</text>
+
+  <line x1="252" y1="965" x2="395" y2="965" stroke="#d97706" stroke-width="3"/>
+  <text x="323" y="958" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">NO → Probe 2</text>
+
+  <!-- Option A Box: Multimeter + Terminal ID -->
+  <rect x="395" y="858" width="285" height="182" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="537" y="880" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">Option A: Multimeter (Continuity)</text>
+  <text x="410" y="902" font-size="10.5" font-weight="700" fill="#0f172a">Identify COM / NO / NC first:</text>
+  <text x="410" y="920" font-size="10" fill="#334155">• Unpowered: the 1 pair that beeps = COM + NC</text>
+  <text x="410" y="938" font-size="10" fill="#334155">• Triggered: the pair that beeps = COM + NO</text>
+  <text x="410" y="956" font-size="10" fill="#334155">• Pin in both pairs = COM; only when triggered = NO</text>
+  <text x="410" y="982" font-size="10" font-weight="600" fill="#15803d">Test: Beeps 500 ms on PC Power; silent at boot/idle.</text>
+  <text x="410" y="1002" font-size="9.5" fill="#991b1b">Wiring NC holds the PC power button down permanently.</text>
+
+  <!-- Option B Box: LED + Resistor -->
+  <rect x="700" y="858" width="235" height="182" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="817" y="880" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">Option B: LED + Resistor</text>
+  <text x="817" y="898" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">Series Test Loop (3.3V or 5V)</text>
+  <text x="714" y="924" font-size="10" fill="#0f172a">• 5V/3.3V → 330 Ω resistor → LED (+)</text>
+  <text x="714" y="944" font-size="10" fill="#0f172a">• LED (−) → Relay COM</text>
+  <text x="714" y="964" font-size="10" fill="#0f172a">• Relay NO → GND</text>
+  <text x="817" y="994" font-size="10" fill="#334155" text-anchor="middle">LED lights 500 ms on PC Power;</text>
+  <text x="817" y="1010" font-size="10" fill="#334155" text-anchor="middle">stays off at boot and idle.</text>
+
+  <!-- Pass / Fail Checklist Box -->
+  <rect x="955" y="858" width="365" height="182" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="972" y="880" font-size="12" font-weight="700" fill="#0f172a">Bench Test Pass Criteria</text>
+  <text x="972" y="903" font-size="10.5" fill="#334155">1. Power on NodeMCU: relay does NOT click.</text>
+  <text x="972" y="923" font-size="10.5" fill="#334155">2. Idle state: NO–COM remains open (no beep).</text>
+  <text x="972" y="943" font-size="10.5" fill="#334155">3. Click "PC Power": closes 500 ms, then opens.</text>
+  <text x="972" y="963" font-size="10.5" fill="#334155">4. Click "PC Force Off": closes 6 s, then opens.</text>
+  <text x="972" y="988" font-size="10" font-weight="700" fill="#b45309">Inverted? Set inverted: true in YAML and reflash.</text>
+  <text x="972" y="1008" font-size="10" font-weight="700" fill="#991b1b">3.3V trigger check: if LED lights but relay chatters</text>
+  <text x="972" y="1022" font-size="10" fill="#991b1b">or clicks weakly, swap to your spare relay.</text>
+</svg>

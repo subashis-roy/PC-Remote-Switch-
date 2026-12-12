@@ -1,0 +1,47 @@
+flowchart LR
+    subgraph LV["LOW-VOLTAGE SIDE (5V USB / NodeMCU / Relay Coil / Phase 2 LCD)"]
+        USB["USB Power Source<br/>5V Standby (UNCONFIRMED source)<br/>MB USB shares PC GND; wall charger is isolated"]
+        MCU["NodeMCU ESP8266<br/>ESP-12E/F (nodemcuv2)<br/>Phase 1: VIN, GND, D5 (GPIO14)<br/>Phase 2: D2 (SDA), D1 (SCL)<br/>Avoid D3, D4, D8"]
+        COIL["Relay Module Coil Side<br/>JQC-3FF-S-Z (5V)<br/>Header: VCC, GND, IN"]
+        LCD["Phase 2: 20x4 I2C LCD<br/>Connect ONLY after bench test passes<br/>Address 0x27 or 0x3F (UNCONFIRMED)<br/>5V I2C pull-ups out of spec for 3.3V ESP"]
+    end
+
+    BARRIER["ISOLATION BARRIER<br/>Galvanic isolation between coil & contacts<br/>No shared PC GND ONLY with separate charger"]
+
+    subgraph DRY["ISOLATED DRY-CONTACT SIDE (Motherboard PWR_SW)"]
+        CONTACTS["Relay Screw Terminals<br/>COM, NO, NC (UNUSED)<br/>Verify COM/NO/NC with multimeter first"]
+        MB["Motherboard Front Panel Header<br/>PWR_SW Pin 1, PWR_SW Pin 2<br/>Polarity does not matter<br/>PINOUT UNCONFIRMED — check manual"]
+    end
+
+    USB -- "USB 5V -> Micro-USB (Slate)" --> MCU
+    MCU -- "VIN -> VCC (Red, 5V)" --> COIL
+    MCU -- "GND -> GND (Black, Ground)" --> COIL
+    MCU -- "D5 -> IN (Blue, GPIO14)" --> COIL
+    MCU -. "Phase 2: VIN -> VCC (Red)" .-> LCD
+    MCU -. "Phase 2: GND -> GND (Black)" .-> LCD
+    MCU -. "Phase 2: D2 -> SDA (Teal)" .-> LCD
+    MCU -. "Phase 2: D1 -> SCL (Purple)" .-> LCD
+    COIL -.- BARRIER
+    BARRIER -.- CONTACTS
+    CONTACTS -- "COM -> PWR_SW Pin 1 (Green)" --> MB
+    CONTACTS -- "NO -> PWR_SW Pin 2 (Amber)" --> MB
+    CONTACTS -.- NC_UNUSED["NC: UNUSED (do not connect)"]
+
+    subgraph BENCH["BENCH TEST & TERMINAL ID (Before connecting motherboard)"]
+        B_REL["Relay Contacts<br/>COM, NO (NC unused)"]
+        B_MM["Option A: Multimeter (Continuity)<br/>Unpowered beep = COM+NC<br/>Triggered beep = COM+NO"]
+        B_LED["Option B: LED + 330 ohm resistor<br/>in series with 3.3V/5V test supply<br/>Motherboard DISCONNECTED"]
+        B_REL -- "COM & NO" --> B_MM
+        B_REL -- "COM & NO" --> B_LED
+    end
+
+    linkStyle 0 stroke:#475569,stroke-width:3px
+    linkStyle 1 stroke:#dc2626,stroke-width:3px
+    linkStyle 2 stroke:#1e293b,stroke-width:3px
+    linkStyle 3 stroke:#2563eb,stroke-width:3px
+    linkStyle 4 stroke:#dc2626,stroke-width:2px,stroke-dasharray:5 5
+    linkStyle 5 stroke:#1e293b,stroke-width:2px,stroke-dasharray:5 5
+    linkStyle 6 stroke:#0d9488,stroke-width:2px,stroke-dasharray:5 5
+    linkStyle 7 stroke:#7c3aed,stroke-width:2px,stroke-dasharray:5 5
+    linkStyle 10 stroke:#16a34a,stroke-width:3px
+    linkStyle 11 stroke:#d97706,stroke-width:3px
