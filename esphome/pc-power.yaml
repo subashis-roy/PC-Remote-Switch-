@@ -7,6 +7,12 @@
 esphome:
   name: pc-power
   friendly_name: PC Power
+  on_boot:
+    priority: -100
+    then:
+      - text_sensor.template.publish:
+          id: relay_status
+          state: "Idle"
 
 esp8266:
   board: nodemcuv2
@@ -28,7 +34,8 @@ wifi:
 
 web_server:
   port: 80
-  version: 3
+  version: 2
+  local: true
   auth:
     username: !secret web_username
     password: !secret web_password
