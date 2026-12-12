@@ -33,9 +33,12 @@ switch:
     restore_mode: ALWAYS_OFF
     pin:
       number: D5
-      # D5 (GPIO14) leaves D1 (SCL) and D2 (SDA) free for the Phase 2 I2C LCD.
-      # Flip to true if your relay module is active-low (clicks on at boot or stays on when off).
-      inverted: false
+      # Active-low 5V relay module: open-drain lets IN float cleanly when OFF (green LED 100% off)
+      # and pulls IN to GND (0V) when ON.
+      inverted: true
+      mode:
+        output: true
+        open_drain: true
 
 button:
   - platform: template

@@ -91,8 +91,12 @@ switch:
     restore_mode: ALWAYS_OFF
     pin:
       number: D5
-      # Match the inverted setting confirmed during Phase 1 bench testing.
-      inverted: false
+      # Active-low 5V relay module: open-drain lets IN float cleanly when OFF (green LED 100% off)
+      # and pulls IN to GND (0V) when ON.
+      inverted: true
+      mode:
+        output: true
+        open_drain: true
 
   # Updated by scripts/check-pc-online.sh on the Docker VM (Option 1: network reachability).
   - platform: template
