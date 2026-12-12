@@ -28,6 +28,7 @@ wifi:
 
 web_server:
   port: 80
+  version: 3
   auth:
     username: !secret web_username
     password: !secret web_password
@@ -47,6 +48,13 @@ text_sensor:
   - platform: wifi_info
     ip_address:
       id: ip_addr
+
+  - platform: template
+    name: "Relay Status"
+    id: relay_status
+    lambda: |-
+      return {};
+    update_interval: never
 
 sensor:
   - platform: wifi_signal
@@ -90,16 +98,28 @@ button:
     name: "PC Power"
     on_press:
       - lambda: 'id(last_action) = "Power press";'
+      - text_sensor.template.publish:
+          id: relay_status
+          state: "Pressing PC Power (500ms)..."
       - component.update: lcd_disp
       - switch.turn_on: pwr_relay
       - delay: 500ms
       - switch.turn_off: pwr_relay
+      - text_sensor.template.publish:
+          id: relay_status
+          state: "Idle (last: PC Power)"
 
   - platform: template
     name: "PC Force Off"
     on_press:
       - lambda: 'id(last_action) = "Force off";'
+      - text_sensor.template.publish:
+          id: relay_status
+          state: "Holding Force Off (10s)..."
       - component.update: lcd_disp
       - switch.turn_on: pwr_relay
       - delay: 10s
       - switch.turn_off: pwr_relay
+      - text_sensor.template.publish:
+          id: relay_status
+          state: "Idle (last: PC Force Off)"
