@@ -2,9 +2,13 @@
 
 Turn a desktop PC on or off remotely by briefly closing the motherboard's `PWR_SW` front panel header with an isolated relay controlled by a NodeMCU ESP8266. Remote access runs over Tailscale with no port forwarding.
 
-Wiring diagram: [docs/wiring.svg](docs/wiring.svg) (Mermaid fallback: [docs/wiring.mmd](docs/wiring.mmd)).
+## Wiring Diagram
 
-Build in two phases: get Phase 1 (`esphome/pc-power.yaml`) flashed, bench-tested, and working first. Only then enable Phase 2 (20x4 I2C LCD + PC online status).
+![Remote PC Power Switch Wiring Diagram](docs/wiring.svg)
+
+*(Source files: [docs/wiring.svg](docs/wiring.svg) · Mermaid fallback: [docs/wiring.mmd](docs/wiring.mmd))*
+
+Build in two phases: get Phase 1 (`esphome/pc-power-phase1.yaml`) flashed, bench-tested, and working first. Only then enable Phase 2 (20x4 I2C LCD + PC online status in `esphome/pc-power.yaml`).
 
 ---
 
@@ -112,9 +116,9 @@ Connect `COM` and `NO` to your multimeter in continuity mode (or an LED + 330 Ω
 1. Power on the NodeMCU. Confirm the relay does **not** click at boot and `COM`–`NO` stays open (no beep).
 2. Click **PC Power**. Confirm the relay clicks firmly once, closes `COM`–`NO` for 500 ms, and opens again.
 3. Confirm the relay stays off while idle.
-4. Click **PC Force Off**. Confirm the relay closes for 6 seconds and opens again.
-5. **Active-low relay check:** If the relay clicks on at boot, stays closed while idle, and opens when you press **PC Power**, your relay module is active-low (**UNCONFIRMED** until tested). Edit [esphome/pc-power.yaml](esphome/pc-power.yaml), change `inverted: false` to `inverted: true`, reflash via OTA, and repeat steps 1–4.
-6. **3.3V trigger check:** The NodeMCU drives `IN` at 3.3V, and some cheap 5V relay modules switch weakly or chatter on 3.3V. If the relay LED lights up but the relay does not click cleanly, swap in your spare relay module and retest.
+4. Click **PC Force Off**. Confirm the relay closes for 10 seconds and opens again.
+5. **Active-low relay check:** If the relay's green LED stays ON at idle (and turns off when you unplug `IN`), your relay module is active-low. Use `inverted: true` with `mode: { output: true, open_drain: true }` on `D5` (already configured in [esphome/pc-power.yaml](esphome/pc-power.yaml)) so `IN` floats cleanly when OFF and pulls to GND when ON.
+6. **Power supply note:** Power the NodeMCU from a separate 5V USB wall charger rather than a motherboard USB port to avoid +5V/+5VSB shutdown brownouts and maintain full galvanic isolation from the PC.
 
 ---
 
