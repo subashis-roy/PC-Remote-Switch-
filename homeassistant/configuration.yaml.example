@@ -1,0 +1,44 @@
+# Sanitized Home Assistant configuration for Remote PC Power Switch + Free Google Assistant
+# Copy the sections below into your Home Assistant configuration.yaml and replace placeholders.
+# NEVER commit real secrets, domains, or personal IPs.
+
+command_line:
+  - binary_sensor:
+      name: "PC Online Status"
+      unique_id: pc_online_status_ping
+      # Replace YOUR_PC_TAILSCALE_OR_LAN_IP (for Windows with ICMP blocked, use: nc -z -w 2 IP 3389)
+      command: "ping -c 1 -W 2 YOUR_PC_TAILSCALE_OR_LAN_IP >/dev/null 2>&1 && echo ON || echo OFF"
+      payload_on: "ON"
+      payload_off: "OFF"
+      device_class: connectivity
+      scan_interval: 15
+      command_timeout: 5
+
+template:
+  - switch:
+      - name: "PC"
+        unique_id: pc_power_google_switch
+        state: "{{ is_state('binary_sensor.pc_online_status', 'on') }}"
+        turn_on:
+          - condition: state
+            entity_id: binary_sensor.pc_online_status
+            state: "off"
+          - action: button.press
+            target:
+              entity_id: button.pc_power_pc_power
+        turn_off:
+          - condition: state
+            entity_id: binary_sensor.pc_online_status
+            state: "on"
+          - action: button.press
+            target:
+              entity_id: button.pc_power_pc_power
+
+google_assistant:
+  project_id: YOUR_GOOGLE_PROJECT_ID
+  report_state: false
+  expose_by_default: false
+  entity_config:
+    switch.pc:
+      name: "PC"
+      expose: true

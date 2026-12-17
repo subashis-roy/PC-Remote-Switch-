@@ -1,5 +1,5 @@
 # PHASE 2 CONFIG — Enable only AFTER Phase 1 (esphome/pc-power.yaml) passes the bench test.
-# Adds: 20x4 I2C LCD (D2=SDA, D1=SCL) showing PC online status (from Docker VM),
+# Adds: 20x4 I2C LCD (D6=SDA, D7=SCL) showing PC online status (from Home Assistant / Docker VM),
 # ESP IP address, Wi-Fi signal, and last button action.
 #
 # To activate: replace esphome/pc-power.yaml with this file and push an OTA update.
@@ -41,8 +41,8 @@ web_server:
     password: !secret web_password
 
 i2c:
-  sda: D2
-  scl: D1
+  sda: D6
+  scl: D7
   frequency: 50kHz
   scan: true
 

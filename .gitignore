@@ -14,10 +14,16 @@ __pycache__/
 # ESPHome / PlatformIO build caches and binaries
 .esphome/
 esphome/.esphome/
+.device-builder*
+esphome/.device-builder*
 .pioenvs/
 .piolibdeps/
 *.bin
 *.elf
+
+# Local Home Assistant configs (only commit .example templates)
+homeassistant/configuration.yaml
+homeassistant/automations.yaml
 
 # OS clutter
 .DS_Store

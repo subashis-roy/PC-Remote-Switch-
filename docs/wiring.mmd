@@ -1,7 +1,7 @@
 flowchart LR
     subgraph LV["LOW-VOLTAGE SIDE (5V USB / NodeMCU / Relay Coil / Phase 2 LCD)"]
         USB["USB Power Source<br/>5V Standby (UNCONFIRMED source)<br/>MB USB shares PC GND; wall charger is isolated"]
-        MCU["NodeMCU ESP8266<br/>ESP-12E/F (nodemcuv2)<br/>Phase 1: VIN, GND, D5 (GPIO14)<br/>Phase 2: D2 (SDA), D1 (SCL)<br/>Avoid D3, D4, D8"]
+        MCU["NodeMCU ESP8266<br/>ESP-12E/F (nodemcuv2)<br/>Phase 1: VIN, GND, D5 (GPIO14)<br/>Phase 2: D6 (SDA), D7 (SCL)<br/>Avoid D3, D4, D8"]
         COIL["Relay Module Coil Side<br/>JQC-3FF-S-Z (5V)<br/>Header: VCC, GND, IN"]
         LCD["Phase 2: 20x4 I2C LCD<br/>Connect ONLY after bench test passes<br/>Address 0x27 or 0x3F (UNCONFIRMED)<br/>5V I2C pull-ups out of spec for 3.3V ESP"]
     end
@@ -19,8 +19,8 @@ flowchart LR
     MCU -- "D5 -> IN (Blue, GPIO14)" --> COIL
     MCU -. "Phase 2: VIN -> VCC (Red)" .-> LCD
     MCU -. "Phase 2: GND -> GND (Black)" .-> LCD
-    MCU -. "Phase 2: D2 -> SDA (Teal)" .-> LCD
-    MCU -. "Phase 2: D1 -> SCL (Purple)" .-> LCD
+    MCU -. "Phase 2: D6 -> SDA (Teal)" .-> LCD
+    MCU -. "Phase 2: D7 -> SCL (Purple)" .-> LCD
     COIL -.- BARRIER
     BARRIER -.- CONTACTS
     CONTACTS -- "COM -> PWR_SW Pin 1 (Green)" --> MB

@@ -1,0 +1,25 @@
+# Sync Home Assistant PC Online Status to the ESP8266 20x4 LCD (Line 1: PC: ONLINE / OFFLINE)
+# Copy into your Home Assistant automations.yaml.
+
+- id: sync_pc_online_to_esphome
+  alias: Sync PC online status to ESPHome LCD
+  mode: restart
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.pc_online_status
+    - trigger: state
+      entity_id: switch.pc_power_pc_online
+      from:
+        - unavailable
+        - unknown
+    - trigger: homeassistant
+      event: start
+  actions:
+    - action: >
+        {% if is_state('binary_sensor.pc_online_status', 'on') %}
+          switch.turn_on
+        {% else %}
+          switch.turn_off
+        {% endif %}
+      target:
+        entity_id: switch.pc_power_pc_online

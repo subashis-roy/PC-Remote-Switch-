@@ -10,7 +10,7 @@
 
   <!-- Header -->
   <text x="28" y="38" font-size="22" font-weight="700" fill="#0f172a">Remote PC Power Switch — Wiring Diagram (Phase 1 + Phase 2 LCD)</text>
-  <text x="28" y="60" font-size="13" fill="#475569">NodeMCU ESP8266 (nodemcuv2) + 5V Relay (JQC-3FF-S-Z on D5) to PWR_SW + Optional Phase 2 20x4 I2C LCD (D1/D2)</text>
+  <text x="28" y="60" font-size="13" fill="#475569">NodeMCU ESP8266 (nodemcuv2) + 5V Relay (JQC-3FF-S-Z on D5) to PWR_SW + Optional Phase 2 20x4 I2C LCD (D6/D7)</text>
 
   <!-- Main Diagram Container -->
   <rect x="20" y="76" width="1320" height="712" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
@@ -67,15 +67,15 @@
 
     <!-- Bottom board-labelled pins (Phase 2 I2C LCD) -->
     <rect x="352" y="424" width="42" height="22" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
-    <text x="373" y="439" font-size="10.5" font-weight="700" fill="#115e59" text-anchor="middle">D2</text>
+    <text x="373" y="439" font-size="10.5" font-weight="700" fill="#115e59" text-anchor="middle">D6</text>
     <circle cx="373" cy="460" r="5" fill="#0d9488"/>
 
     <rect x="412" y="424" width="42" height="22" rx="3" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1"/>
-    <text x="433" y="439" font-size="10.5" font-weight="700" fill="#5b21b6" text-anchor="middle">D1</text>
+    <text x="433" y="439" font-size="10.5" font-weight="700" fill="#5b21b6" text-anchor="middle">D7</text>
     <circle cx="433" cy="460" r="5" fill="#7c3aed"/>
 
     <text x="498" y="433" font-size="9.5" fill="#475569" text-anchor="middle">Phase 2 I2C</text>
-    <text x="498" y="445" font-size="9" fill="#64748b" text-anchor="middle">D2=SDA D1=SCL</text>
+    <text x="498" y="445" font-size="9" fill="#64748b" text-anchor="middle">D6=SDA D7=SCL</text>
 
     <!-- Strapping pin note -->
     <rect x="342" y="374" width="186" height="36" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
@@ -262,15 +262,15 @@
   <rect x="592" y="497" width="66" height="16" rx="3" fill="#f1f5f9" stroke="#1e293b" stroke-width="0.8"/>
   <text x="625" y="508" font-size="8.5" font-weight="700" fill="#0f172a" text-anchor="middle">GND → GND</text>
 
-  <!-- NodeMCU D2 -> LCD SDA (Teal dashed) -->
+  <!-- NodeMCU D6 -> LCD SDA (Teal dashed) -->
   <line x1="373" y1="465" x2="373" y2="530" stroke="#0d9488" stroke-width="3" stroke-dasharray="5,3"/>
   <rect x="336" y="472" width="58" height="16" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="0.8"/>
-  <text x="365" y="483" font-size="8.5" font-weight="700" fill="#115e59" text-anchor="middle">D2 → SDA</text>
+  <text x="365" y="483" font-size="8.5" font-weight="700" fill="#115e59" text-anchor="middle">D6 → SDA</text>
 
-  <!-- NodeMCU D1 -> LCD SCL (Purple dashed) -->
+  <!-- NodeMCU D7 -> LCD SCL (Purple dashed) -->
   <line x1="433" y1="465" x2="433" y2="530" stroke="#7c3aed" stroke-width="3" stroke-dasharray="5,3"/>
   <rect x="440" y="472" width="58" height="16" rx="3" fill="#f3e8ff" stroke="#7c3aed" stroke-width="0.8"/>
-  <text x="469" y="483" font-size="8.5" font-weight="700" fill="#5b21b6" text-anchor="middle">D1 → SCL</text>
+  <text x="469" y="483" font-size="8.5" font-weight="700" fill="#5b21b6" text-anchor="middle">D7 → SCL</text>
 
   <!-- UNCONFIRMED Motherboard Note Banner -->
   <rect x="34" y="726" width="1292" height="46" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>

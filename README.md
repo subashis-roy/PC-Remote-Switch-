@@ -39,7 +39,7 @@ This table matches [docs/wiring.svg](docs/wiring.svg). Do not use `D3`, `D4`, or
 | USB Power Source (5V Standby) | NodeMCU Micro-USB | Slate | Low-voltage side | **UNCONFIRMED** power source until tested |
 | NodeMCU `VIN` | Relay `VCC` | Red | Low-voltage side | 5V from USB |
 | NodeMCU `GND` | Relay `GND` | Black | Low-voltage side | Common ground for MCU and relay coil |
-| NodeMCU `D5` (GPIO14) | Relay `IN` | Blue | Low-voltage side | Leaves `D1`/`D2` free for Phase 2 I2C LCD |
+| NodeMCU `D5` (GPIO14) | Relay `IN` | Blue | Low-voltage side | Active-low open-drain (`inverted: true`, `open_drain: true`) |
 | Relay `COM` | Motherboard `PWR_SW` pin 1 | Green | Isolated dry-contact side | **UNCONFIRMED** header pin position — check motherboard manual |
 | Relay `NO` | Motherboard `PWR_SW` pin 2 | Amber | Isolated dry-contact side | **UNCONFIRMED** header pin position — check motherboard manual |
 | Relay `NC` | *Unused* | — | Isolated dry-contact side | Leave disconnected |
@@ -50,8 +50,8 @@ This table matches [docs/wiring.svg](docs/wiring.svg). Do not use `D3`, `D4`, or
 | --- | --- | --- | --- |
 | NodeMCU `VIN` | LCD `VCC` | Red (dashed) | 5V from USB (shared rail with relay `VCC`) |
 | NodeMCU `GND` | LCD `GND` | Black (dashed) | Ground (shared rail with relay `GND`) |
-| NodeMCU `D2` (GPIO4) | LCD `SDA` | Teal (dashed) | I2C data |
-| NodeMCU `D1` (GPIO5) | LCD `SCL` | Purple (dashed) | I2C clock |
+| NodeMCU `D6` (GPIO12) | LCD `SDA` | Teal (dashed) | I2C data (50 kHz) |
+| NodeMCU `D7` (GPIO13) | LCD `SCL` | Purple (dashed) | I2C clock (50 kHz) |
 
 **Isolation note:** The relay contacts are galvanically isolated from the relay coil. However, the NodeMCU has no shared ground with the PC **only** if powered from a separate 5V USB wall charger. If powered from a motherboard USB port, the NodeMCU ground is tied to PC ground (the relay contacts remain safe and isolated).
 
@@ -172,7 +172,7 @@ Never port-forward the NodeMCU to the internet.
 Enable this **only after** Phase 1 passes the bench test and controls your PC reliably.
 
 ### 1. Wire the LCD
-Connect `VIN`→`VCC`, `GND`→`GND`, `D2`→`SDA`, and `D1`→`SCL` (see section b and [docs/wiring.svg](docs/wiring.svg)).
+Connect `VIN`→`VCC`, `GND`→`GND`, `D6`→`SDA`, and `D7`→`SCL` (see section b and [docs/wiring.mmd](docs/wiring.mmd)).
 
 **Hardware caveat:** Most 5V I2C LCD backpacks pull `SDA` and `SCL` up to 5V, while the ESP8266 is a 3.3V chip. In practice this usually works for hobby builds, but it is out of spec. The proper fix is an I2C level shifter or removing the two pull-up resistors on the backpack.
 
@@ -196,4 +196,29 @@ Because the ESP8266 cannot tell on its own whether the PC is on, [scripts/check-
 - Reports network reachability, not power state. A PC that is booting or asleep shows as `OFFLINE`.
 - If the Ubuntu Docker VM goes down, the LCD continues showing the last reported state.
 
-**Future Option 2 (True power state, extra parts required):** Add a `PC817` optocoupler and a 1.5 kΩ–2 kΩ resistor from the motherboard power LED header to NodeMCU `D6` (`INPUT_PULLUP`, `inverted: true`, `delayed_on: 50ms`). `D6` is already free in this pin map (`D5` relay, `D1`/`D2` LCD, `D6` spare for LED sensor).
+**Future Option 2 (True power state, extra parts required):** Add a `PC817` optocoupler and a 1.5 kΩ–2 kΩ resistor from the motherboard power LED header to a free GPIO such as NodeMCU `D1` or `D2` (`INPUT_PULLUP`, `inverted: true`, `delayed_on: 50ms`), since `D5` is used by the relay and `D6`/`D7` are used by the LCD.
+
+---
+
+## Phase 3: Home Assistant & Free Google Assistant Voice Control
+
+Control the PC from anywhere (phone or Google Nest Hub) using a free self-hosted Home Assistant + Google Home Developer Console **Cloud-to-cloud** integration in **Test** mode (no Nabu Casa subscription required).
+
+### Safety Rules
+- Always set `expose_by_default: false` and expose **only** `switch.pc` (500 ms press).
+- **Never** expose `button.pc_power_pc_force_off` (10 s hard power-off) to voice assistants.
+- Guard `turn_on` / `turn_off` with `binary_sensor.pc_online_status` so saying `"turn on PC"` while the PC is already running does not press `PWR_SW` and shut it down.
+
+### Setup
+1. Add the auto-discovered **PC Power** (`ESPHome`) device in Home Assistant using `api_encryption_key` from your local `esphome/secrets.yaml`.
+2. Expose Home Assistant over HTTPS via a reverse proxy (e.g., Nginx Proxy Manager over Tailscale with **Websockets Support** enabled).
+   - *Home Assistant 2026.12+ note:* HTTP reverse-proxy settings (`use_x_forwarded_for: true`, `trusted_proxies: ["100.64.0.0/10"]`) are stored in `.storage/http` after initial migration rather than `configuration.yaml`.
+3. Copy the templates from [homeassistant/configuration.yaml.example](homeassistant/configuration.yaml.example) and [homeassistant/automations.yaml.example](homeassistant/automations.yaml.example) into your Home Assistant config directory, replacing `YOUR_PC_TAILSCALE_OR_LAN_IP` and `YOUR_GOOGLE_PROJECT_ID`.
+   - `automations.yaml.example` also syncs `binary_sensor.pc_online_status` to `switch.pc_power_pc_online` so Line 1 of the 20x4 LCD updates `PC: ONLINE` / `OFFLINE` automatically without needing `crontab`.
+4. In the [Google Home Developer Console](https://console.home.google.com/projects), create a free **Cloud-to-cloud** integration (keep in **Test** mode — do not publish):
+   - **OAuth client ID:** `https://oauth-redirect.googleusercontent.com/r/YOUR_GOOGLE_PROJECT_ID`
+   - **Client secret:** any random string (Home Assistant does not check it)
+   - **Authorization URL:** `https://YOUR_HA_DOMAIN/auth/authorize`
+   - **Token URL:** `https://YOUR_HA_DOMAIN/auth/token`
+   - **Fulfillment URL:** `https://YOUR_HA_DOMAIN/api/google_assistant`
+5. Link `[test] <Your Integration Name>` in the Google Home app (**Devices → + Add → Works with Google Home**), assign **PC** to a room, and ensure your PC's OS power-button action is set to **Shut down / Power Off** (not Sleep or Do nothing).
